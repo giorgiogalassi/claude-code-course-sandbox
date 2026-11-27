@@ -1,0 +1,24 @@
+diff --git a/src/billing/money.js b/src/billing/money.js
+index f36ca02..ae209d2 100644
+--- a/src/billing/money.js
++++ b/src/billing/money.js
+@@ -4,5 +4,6 @@ export function toCents(euros) {
+ }
+ 
+ export function formatCents(cents) {
+-  return `€${(cents / 100).toFixed(2)}`;
++  const sign = cents < 0 ? '-' : '';
++  return `${sign}€${(cents / 100).toFixed(2)}`;
+ }
+diff --git a/test/money.test.js b/test/money.test.js
+index 47aba1c..64736cf 100644
+--- a/test/money.test.js
++++ b/test/money.test.js
+@@ -10,3 +10,7 @@ test('toCents rounds to the nearest cent', () => {
+ test('formatCents', () => {
+   assert.equal(formatCents(1999), '€19.99');
+ });
++
++test('formatCents puts the minus sign before the euro sign', () => {
++  assert.match(formatCents(-150), /^-€/);
++});
