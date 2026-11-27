@@ -1,22 +1,20 @@
-# You are on `lab-07` · Long-running work
+# You are on `lab-08` · Capstone
 
-**Already done:** lab 6. A reference skill is in `.claude/skills/add-billing-function/SKILL.md`.
-
-**On purpose:** the last commit is a teammate's half-finished refactor that broke the billing helpers in `src/billing`: 4 bugs, one in each file. `npm test` fails 9 tests, because checkout and the API use those helpers too. `npm run lint` reports 2 errors. That's step 1 of the lab, already done for you.
+**Already done:** lab 7. The last commit is what `/goal` produced: tests and lint are green again.
 
 **Start:**
 
 ```bash
-npm test; npm run lint     # red: 9 failing tests, 2 lint errors
-claude
+npm test && npm run lint   # both green
 ```
 
-Then follow [Lab 7](https://github.com/giorgiogalassi/claude-code-course-kit/blob/2026-11-25/labs/07-long-running.md). A goal that works on this repo:
+Then follow [Lab 8](https://github.com/giorgiogalassi/claude-code-course-kit/blob/2026-11-25/labs/08-capstone.md) with these changes:
 
-```text
-/goal `npm test` and `npm run lint` both exit 0, or 10 turns have passed. Work on one file in src/billing per turn: fix it, run both commands, show the output, then end your turn.
-```
-
-"One file per turn" is only there so you can watch the goal keep going between turns. Without it, Claude may fix everything in one turn.
-
-The fixed code is on branch `lab-08` (`git diff lab-07 lab-08 -- src`).
+- Step 1: the starter kit is in the course kit, `starter-kit/.claude/`. Get it from your copy of the kit, or download the [kit ZIP](https://github.com/giorgiogalassi/claude-code-course-kit/archive/refs/tags/2026-11-25.zip). This repo already has `.claude/skills/add-billing-function/` from lab 6: copy the kit's `settings.json`, `agents/` and `skills/plan-task/` next to it, nothing gets overwritten.
+- Step 2: add these two lines to `permissions.allow`:
+  ```json
+  "Bash(npm test)",
+  "Bash(npm run lint)"
+  ```
+  Then start `claude` and accept the trust dialog.
+- Step 3: pick a task from `TASKS.md`. Task 1 (invoice total) or task 3 (bad quantities) fits the time.
