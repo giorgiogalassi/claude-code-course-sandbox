@@ -1,21 +1,22 @@
-# You are on `lab-06` · Write one skill
+# You are on `lab-07` · Long-running work
 
-**Already done:** lab 5. `CLAUDE.md` is trimmed to four lines, one per mistake in `notes/what-happened-in-labs-2-4.md`. Everything else was deleted because Claude does it anyway, or can read it from `package.json` and the folder layout. See the change with `git diff lab-05 lab-06 -- CLAUDE.md`.
+**Already done:** lab 6. A reference skill is in `.claude/skills/add-billing-function/SKILL.md`.
+
+**On purpose:** the last commit is a teammate's half-finished refactor that broke the billing helpers in `src/billing`: 4 bugs, one in each file. `npm test` fails 9 tests, because checkout and the API use those helpers too. `npm run lint` reports 2 errors. That's step 1 of the lab, already done for you.
 
 **Start:**
 
 ```bash
-npm test && npm run lint   # both green
+npm test; npm run lint     # red: 9 failing tests, 2 lint errors
 claude
 ```
 
-Then follow [Lab 6](https://github.com/giorgiogalassi/claude-code-course-kit/blob/2026-11-25/labs/06-skill.md) with these changes:
+Then follow [Lab 7](https://github.com/giorgiogalassi/claude-code-course-kit/blob/2026-11-25/labs/07-long-running.md). A goal that works on this repo:
 
-- Step 1: if nothing comes to mind, write a skill for "add a new billing function": which file it goes in, the comment on top, a test in `test/` with literal expected values, run test and lint. Try it on a task from `TASKS.md`.
-- Step 4: the subagent needs a diff to review. Create one first:
-  ```bash
-  git apply patches/review-me.patch
-  ```
-  It's a colleague's fix for task 2 in `TASKS.md`. The tests pass. Ask for the review and see whether the subagent finds what's wrong. Undo it afterwards with `git checkout -- src test`.
+```text
+/goal `npm test` and `npm run lint` both exit 0, or 10 turns have passed. Work on one file in src/billing per turn: fix it, run both commands, show the output, then end your turn.
+```
 
-A reference skill is on branch `lab-07` (`.claude/skills/add-billing-function/SKILL.md`). Look at it after you've done the lab.
+"One file per turn" is only there so you can watch the goal keep going between turns. Without it, Claude may fix everything in one turn.
+
+The fixed code is on branch `lab-08` (`git diff lab-07 lab-08 -- src`).
