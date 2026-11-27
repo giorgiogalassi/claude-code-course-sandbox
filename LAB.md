@@ -1,14 +1,6 @@
-# You are on `lab-02` · Setup and the agent loop
+# You are on `lab-03` · Driving a session
 
-## Lab 0 · Setup
-
-Follow [Lab 0](https://github.com/giorgiogalassi/claude-code-course-kit/blob/2026-11-25/labs/00-setup.md) with these changes:
-
-- Step 2: you're already on a branch you can throw away. To use your own name, run `git switch -c course/<your-name>`.
-- Step 3: the test command is `npm test`. The lint command is `npm run lint`. Both are green.
-- Step 6: skip it. This repo's `.gitignore` already ignores those files.
-
-## Lab 2 · The agent loop
+**Already done:** lab 2. It doesn't change any code, so there's nothing to commit.
 
 **Start:**
 
@@ -17,8 +9,9 @@ npm test
 claude --permission-mode default
 ```
 
-Then follow [Lab 2](https://github.com/giorgiogalassi/claude-code-course-kit/blob/2026-11-25/labs/02-agent-loop.md). For the "real user action" in step 2, use:
+Then follow [Lab 3](https://github.com/giorgiogalassi/claude-code-course-kit/blob/2026-11-25/labs/03-driving.md) with these inputs:
 
-> Trace what happens when a customer checks out a cart (`POST /carts/:id/checkout`), from the HTTP request to the order saved in the JSON file.
-
-Look for the claims to check in step 4: how VAT is computed, when shipping is free, what happens with an expired coupon.
+- Step 1, context: `explain @src/checkout/checkout.js`. It's the biggest file in the repo: one long function.
+- Step 2, interrupt: "refactor `checkout.js` into small functions". Press `Esc` after a few steps, then: "stop, only rename `row` to `receiptRow`, nothing else."
+- Step 3, rewind: let it make the rename, then rewind it.
+- Step 4, permissions: allow `Bash(npm test *)` and `Bash(npm run lint *)`. Save them in **Project settings (local)**. `.gitignore` already keeps that file out of git.
