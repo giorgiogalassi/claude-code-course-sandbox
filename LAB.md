@@ -1,21 +1,20 @@
-# You are on `lab-04` · Explore → Plan → Implement → Verify → Commit
+# You are on `lab-05` · CLAUDE.md
 
-**Already done:** lab 3. It doesn't change any code, so there's nothing to commit.
+**Already done:** labs 2–4. The last commit is the lab 4 fix for issue #1, with its test.
 
-**Your task:** issue #1 in `ISSUES.md`. Setting a quantity to 0 doesn't remove the item, and no test covers it.
+**Welcome back:** in a new session, ask Claude "What did we do in this repo yesterday, and why?" It only has the git log to go on.
 
 **Start:**
 
 ```bash
-npm test
-claude --permission-mode default
+npm test && npm run lint   # both green
+claude
 ```
 
-Then follow [Lab 4](https://github.com/giorgiogalassi/claude-code-course-kit/blob/2026-11-25/labs/04-full-loop.md):
+Then follow [Lab 5](https://github.com/giorgiogalassi/claude-code-course-kit/blob/2026-11-25/labs/05-claude-md.md) with these changes:
 
-- Step 1, explore (plan mode): "Read issue #1 in ISSUES.md and the code involved. Explain the current behaviour."
-- Step 2, plan: test first. The test goes in `test/cart.test.js`, and it must fail before the fix.
-- Step 5, verify: does the fix also handle a quantity that's missing or negative? Would you approve it in a review?
-- Step 6: commit on this branch. Don't push.
+- Step 1: this repo's `CLAUDE.md` is deliberately bloated. Expect to delete more than you keep.
+- Step 3: use a mistake from your own labs 2–4. If you don't have one, pick one from `notes/what-happened-in-labs-2-4.md`.
+- Step 5: give Claude a task where the mistake could happen again, e.g. "add a test for `formatCents(0)`", and watch whether it does.
 
-A reference fix is on branch `lab-05` (`git diff lab-04 lab-05 -- src test`). Look at it after you've done the lab.
+A reference solution is on branch `lab-06` (`git diff lab-05 lab-06 -- CLAUDE.md`). Look at it after you've done the lab, not before.
