@@ -1,0 +1,5 @@
+node_modules/
+CLAUDE.local.md
+plans/
+.claude/settings.local.json
+data/
