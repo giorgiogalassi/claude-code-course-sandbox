@@ -19,6 +19,20 @@ test('updateQuantity changes the quantity', () => {
   assert.equal(cart.items[0].qty, 4);
 });
 
+test('updateQuantity to 0 removes the line (issue #1)', () => {
+  const cart = addItem(addItem(createCart(), 'tee', 2), 'mug');
+  updateQuantity(cart, 'tee', 0);
+  assert.deepEqual(cart.items, [{ productId: 'mug', qty: 1 }]);
+});
+
+test('updateQuantity rejects a missing, negative or fractional quantity', () => {
+  const cart = addItem(createCart(), 'tee', 2);
+  for (const qty of [undefined, -1, 1.5]) {
+    assert.throws(() => updateQuantity(cart, 'tee', qty), RangeError);
+  }
+  assert.equal(cart.items[0].qty, 2);
+});
+
 test('removeItem removes the line', () => {
   const cart = addItem(addItem(createCart(), 'tee'), 'mug');
   removeItem(cart, 'tee');

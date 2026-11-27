@@ -19,8 +19,8 @@ export function addItem(cart, productId, qty = 1) {
 export function updateQuantity(cart, productId, qty) {
   const line = cart.items.find((item) => item.productId === productId);
   if (!line) throw new Error(`not in cart: ${productId}`);
-  if (!qty) qty = 1;
-  if (qty <= 0) return removeItem(cart, productId);
+  if (!Number.isInteger(qty) || qty < 0) throw new RangeError(`invalid quantity for ${productId}: ${qty}`);
+  if (qty === 0) return removeItem(cart, productId);
   line.qty = qty;
   return cart;
 }
